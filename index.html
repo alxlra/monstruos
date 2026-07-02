@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monstruo Aleatorio</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .monster {
+            width: 100vw;
+            max-width: 700px;
+
+            /* Proporción de cada monstruo: 346 x 339 */
+            aspect-ratio: 346 / 339;
+
+            background-image: url("img/atlas.jpg");
+            background-repeat: no-repeat;
+
+            /* 4 columnas y 3 renglones */
+            background-size: 400% 300%;
+        }
+    </style>
+</head>
+<body>
+    <div class="monster" id="monster"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const monster = document.getElementById('monster');
+
+            const columns = 4;
+            const rows = 3;
+
+            const randomColumn = Math.floor(Math.random() * columns);
+            const randomRow = Math.floor(Math.random() * rows);
+
+            const posX = randomColumn * 100 / (columns - 1);
+            const posY = randomRow * 100 / (rows - 1);
+
+            monster.style.backgroundPosition = `${posX}% ${posY}%`;
+        });
+    </script>
+
+</body>
+</html>
